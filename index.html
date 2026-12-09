@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wintime AI-asema – Tekoälytyökalut</title>
+  <meta name="description" content="Wintimen AI-asema: maksuttomia työkaluja tekoälyn turvalliseen ja tehokkaaseen käyttöön.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='16' fill='%237c5cff'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='9' fill='none' stroke='%2300e5ff' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="Wintime AI-asema etusivu">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="planetGrad" cx="35%" cy="35%">
+            <stop offset="0%" stop-color="#b9a6ff"/>
+            <stop offset="100%" stop-color="#4b2fd1"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="15" fill="url(#planetGrad)"/>
+        <ellipse cx="32" cy="32" rx="29" ry="8" fill="none" stroke="#00e5ff" stroke-width="2.5" transform="rotate(-20 32 32)"/>
+      </svg>
+      <span>Wintime <strong>AI-asema</strong></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Avaa valikko">☰</button>
+    <nav id="main-nav" class="main-nav">
+      <a href="#tyokalut">Työkalut</a>
+      <a href="#tool-library" data-open-tool="library">Kehotteet</a>
+      <a href="#tool-chat" data-open-tool="chat">AI-chat</a>
+      <a href="#pikaopas">Pikaopas</a>
+      <a href="#yhteys" class="btn btn-small">Ota yhteyttä</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">🚀 Lähtölaskenta tekoälyyn on alkanut</p>
+        <h1>Tekoäly haltuun&nbsp;–<br><span class="gradient-text">valovuoden edellä.</span></h1>
+        <p class="lead">Wintimen AI-asema kokoaa yhteen käytännön työkalut, joilla tekoälyä käytetään turvallisesti, tehokkaasti ja kustannukset halliten. Kaikki työkalut toimivat suoraan selaimessasi.</p>
+        <div class="hero-actions">
+          <a href="#tyokalut" class="btn btn-primary">Tutustu työkaluihin</a>
+          <a href="#pikaopas" class="btn btn-ghost">Lue pikaopas</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>6</strong><span>työkalua</span></li>
+          <li><strong>0 €</strong><span>käyttömaksu</span></li>
+          <li><strong>100 %</strong><span>selaimessa</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-1"><span class="moon"></span></div>
+        <div class="orbit orbit-2"><span class="moon moon-cyan"></span></div>
+        <div class="orbit orbit-3"><span class="moon moon-pink"></span></div>
+        <div class="planet"><div class="planet-ring"></div></div>
+      </div>
+    </section>
+
+    <!-- TOOLS GRID -->
+    <section id="tyokalut" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Työkalukeskus</p>
+        <h2>Valitse moduuli ja laukaise</h2>
+        <p>Jokainen työkalu toimii paikallisesti selaimessa – syöttämäsi teksti ei lähde palvelimellemme.</p>
+      </div>
+      <div class="tool-grid" role="tablist" aria-label="Työkalut">
+        <button class="tool-card" role="tab" data-tool="library" aria-controls="tool-library">
+          <span class="tool-icon">📚</span>
+          <h3>Kehotekirjasto</h3>
+          <p>Valmiita, testattuja kehotteita arjen tehtäviin. Kopioi tai muokkaa.</p>
+        </button>
+        <button class="tool-card" role="tab" data-tool="builder" aria-controls="tool-builder">
+          <span class="tool-icon">🛠️</span>
+          <h3>Kehoterakentaja</h3>
+          <p>Rakenna tehokas kehote: rooli, tehtävä, konteksti ja muoto.</p>
+        </button>
+        <button class="tool-card" role="tab" data-tool="tokens" aria-controls="tool-tokens">
+          <span class="tool-icon">🧮</span>
+          <h3>Token-laskuri</h3>
+          <p>Arvioi tokenit ja kustannukset ennen kuin painat lähetä.</p>
+        </button>
+        <button class="tool-card" role="tab" data-tool="anon" aria-controls="tool-anon">
+          <span class="tool-icon">🛡️</span>
+          <h3>Anonymisoija</h3>
+          <p>Poista henkilötiedot tekstistä ennen kuin syötät sen tekoälylle.</p>
+        </button>
+        <button class="tool-card" role="tab" data-tool="chat" aria-controls="tool-chat">
+          <span class="tool-icon">💬</span>
+          <h3>AI-chat</h3>
+          <p>Keskustele tekoälyn kanssa omalla OpenAI- tai Azure-avaimellasi.</p>
+        </button>
+        <a class="tool-card" href="#pikaopas">
+          <span class="tool-icon">🧭</span>
+          <h3>Pikaopas</h3>
+          <p>Hyvät käytännöt, sudenkuopat ja sanasto yhdellä silmäyksellä.</p>
+        </a>
+      </div>
+
+      <!-- TOOL PANELS -->
+      <div class="panels">
+
+        <!-- LIBRARY -->
+        <article id="tool-library" class="panel" role="tabpanel" hidden>
+          <header class="panel-head">
+            <h3>📚 Kehotekirjasto</h3>
+            <p>Etsi, kopioi ja muokkaa. Hakasulkeissa olevat <code>[kohdat]</code> korvataan omilla tiedoillasi.</p>
+          </header>
+          <div class="library-controls">
+            <input type="search" id="lib-search" placeholder="Hae kehotteita…" aria-label="Hae kehotteita">
+            <div id="lib-cats" class="chips" role="group" aria-label="Kategoriat"></div>
+          </div>
+          <div id="lib-list" class="prompt-list"></div>
+        </article>
+
+        <!-- BUILDER -->
+        <article id="tool-builder" class="panel" role="tabpanel" hidden>
+          <header class="panel-head">
+            <h3>🛠️ Kehoterakentaja</h3>
+            <p>Täytä kentät – kehote päivittyy reaaliajassa oikealle.</p>
+          </header>
+          <div class="two-col">
+            <form id="builder-form" class="form" autocomplete="off">
+              <label>Rooli <small>Kuka tekoäly on?</small>
+                <input list="role-suggestions" name="role" placeholder="esim. kokenut markkinointiasiantuntija">
+                <datalist id="role-suggestions">
+                  <option value="kokenut markkinointiasiantuntija">
+                  <option value="IT-tukihenkilö, joka selittää asiat selkokielellä">
+                  <option value="senior-ohjelmistokehittäjä">
+                  <option value="tarkka oikolukija">
+                  <option value="asiakaspalvelun ammattilainen">
+                  <option value="liiketoimintakonsultti">
+                </datalist>
+              </label>
+              <label>Tehtävä <small>Mitä haluat tekoälyn tekevän?</small>
+                <textarea name="task" rows="3" placeholder="esim. Kirjoita uutiskirjeen johdanto uudesta pilvipalvelustamme"></textarea>
+              </label>
+              <label>Konteksti <small>Taustatiedot, kohdeyleisö, rajoitteet</small>
+                <textarea name="context" rows="3" placeholder="esim. Kohderyhmä on pk-yritysten IT-päättäjät"></textarea>
+              </label>
+              <div class="row">
+                <label>Muoto
+                  <select name="format">
+                    <option value="">– vapaa –</option>
+                    <option>ranskalaiset viivat</option>
+                    <option>taulukko</option>
+                    <option>numeroitu vaiheittainen ohje</option>
+                    <option>sähköpostiviesti</option>
+                    <option>lyhyt tiivistelmä</option>
+                    <option>JSON</option>
+                    <option>koodi kommentein</option>
+                  </select>
+                </label>
+                <label>Sävy
+                  <select name="tone">
+                    <option value="">– vapaa –</option>
+                    <option>asiallinen</option>
+                    <option>ystävällinen</option>
+                    <option>innostava</option>
+                    <option>tiivis ja suora</option>
+                    <option>selkokielinen</option>
+                  </select>
+                </label>
+              </div>
+              <div class="row">
+                <label>Pituus
+                  <select name="length">
+                    <option value="">– vapaa –</option>
+                    <option>enintään 50 sanaa</option>
+                    <option>noin 150 sanaa</option>
+                    <option>noin 300 sanaa</option>
+                    <option>perusteellinen</option>
+                  </select>
+                </label>
+                <label>Kieli
+                  <select name="lang">
+                    <option>suomi</option>
+                    <option>englanti</option>
+                    <option>ruotsi</option>
+                  </select>
+                </label>
+              </div>
+              <label>Lisäohjeet <small>Mitä pitää tai ei saa tehdä?</small>
+                <textarea name="extra" rows="2" placeholder="esim. Älä käytä anglismeja. Mainitse hinta vasta lopussa."></textarea>
+              </label>
+              <label class="check"><input type="checkbox" name="ask" checked> Pyydä tekoälyä kysymään tarkentavia kysymyksiä tarvittaessa</label>
+              <label class="check"><input type="checkbox" name="steps"> Pyydä perustelemaan vaihe vaiheelta</label>
+            </form>
+            <div class="output-box">
+              <div class="output-head">
+                <span>Valmis kehote</span>
+                <span id="builder-quality" class="badge">Laatu: –</span>
+              </div>
+              <pre id="builder-output" class="output" aria-live="polite"></pre>
+              <div class="actions">
+                <button class="btn btn-primary" data-copy="#builder-output">Kopioi</button>
+                <button class="btn btn-ghost" id="builder-to-chat">Lähetä AI-chattiin</button>
+                <button class="btn btn-ghost" id="builder-reset">Tyhjennä</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOKENS -->
+        <article id="tool-tokens" class="panel" role="tabpanel" hidden>
+          <header class="panel-head">
+            <h3>🧮 Token- ja kustannuslaskuri</h3>
+            <p>Arvio perustuu merkkimäärään. Suomen kieli vie tyypillisesti enemmän tokeneita kuin englanti. Hinnat ovat esimerkkejä – muokkaa ne vastaamaan omaa sopimustasi.</p>
+          </header>
+          <div class="two-col">
+            <div class="form">
+              <label>Syöteteksti
+                <textarea id="tok-input" rows="9" placeholder="Liitä tähän teksti, jonka aiot lähettää tekoälylle…"></textarea>
+              </label>
+              <div class="row">
+                <label>Tekstin kieli
+                  <select id="tok-lang">
+                    <option value="3">suomi (≈ 3 merkkiä/token)</option>
+                    <option value="4">englanti (≈ 4 merkkiä/token)</option>
+                    <option value="2.5">koodi / data (≈ 2,5 merkkiä/token)</option>
+                  </select>
+                </label>
+                <label>Vastauksen pituus (tokenia)
+                  <input type="number" id="tok-output" value="500" min="0" step="50">
+                </label>
+              </div>
+              <div class="row">
+                <label>Malli
+                  <select id="tok-model"></select>
+                </label>
+                <label>Pyyntöjä päivässä
+                  <input type="number" id="tok-daily" value="100" min="0" step="10">
+                </label>
+              </div>
+              <div class="row">
+                <label>Syöte $ / 1M tokenia
+                  <input type="number" id="tok-pin" step="0.01" min="0">
+                </label>
+                <label>Vastaus $ / 1M tokenia
+                  <input type="number" id="tok-pout" step="0.01" min="0">
+                </label>
+              </div>
+            </div>
+            <div class="stats-grid" aria-live="polite">
+              <div class="stat"><span>Merkkejä</span><strong id="tok-chars">0</strong></div>
+              <div class="stat"><span>Sanoja</span><strong id="tok-words">0</strong></div>
+              <div class="stat"><span>Syötetokenit (arvio)</span><strong id="tok-in">0</strong></div>
+              <div class="stat"><span>Tokenit yhteensä</span><strong id="tok-total">0</strong></div>
+              <div class="stat highlight"><span>Hinta / pyyntö</span><strong id="tok-cost">0,0000 $</strong></div>
+              <div class="stat highlight"><span>Arvio / kuukausi (30 pv)</span><strong id="tok-month">0,00 $</strong></div>
+              <div class="stat wide">
+                <span>Konteksti-ikkunan käyttö</span>
+                <div class="meter"><div id="tok-meter"></div></div>
+                <small id="tok-ctx">0 / 128 000 tokenia</small>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ANONYMIZER -->
+        <article id="tool-anon" class="panel" role="tabpanel" hidden>
+          <header class="panel-head">
+            <h3>🛡️ Tekstin anonymisoija</h3>
+            <p>Tunnistaa sähköpostit, puhelinnumerot, henkilötunnukset (tarkistemerkillä), IBAN-tilinumerot, Y-tunnukset, maksukorttinumerot, IP-osoitteet sekä itse lisäämäsi nimet. Käsittely tapahtuu vain selaimessasi.</p>
+          </header>
+          <div class="two-col">
+            <div class="form">
+              <label>Alkuperäinen teksti
+                <textarea id="anon-input" rows="9" placeholder="Liitä teksti tähän…"></textarea>
+              </label>
+              <label>Lisäksi korvattavat nimet / sanat <small>pilkulla erotettuna</small>
+                <input id="anon-names" placeholder="esim. Matti Meikäläinen, Oy Esimerkki Ab">
+              </label>
+              <fieldset class="chips" id="anon-types">
+                <legend>Tunnistettavat tiedot</legend>
+              </fieldset>
+              <div class="actions">
+                <button class="btn btn-primary" id="anon-run">Anonymisoi</button>
+                <button class="btn btn-ghost" id="anon-sample">Kokeile esimerkkiä</button>
+              </div>
+            </div>
+            <div class="output-box">
+              <div class="output-head">
+                <span>Anonymisoitu teksti</span>
+                <span id="anon-count" class="badge">0 korvausta</span>
+              </div>
+              <pre id="anon-output" class="output" aria-live="polite"></pre>
+              <div class="actions">
+                <button class="btn btn-primary" data-copy="#anon-output">Kopioi</button>
+              </div>
+              <details class="restore">
+                <summary>🔁 Palauta alkuperäiset tiedot tekoälyn vastaukseen</summary>
+                <p class="muted">Liitä tekoälyn vastaus, jossa on paikkamerkkejä kuten <code>[SÄHKÖPOSTI_1]</code>. Avainta säilytetään vain tämän välilehden muistissa.</p>
+                <textarea id="anon-restore-in" rows="4" placeholder="Tekoälyn vastaus…"></textarea>
+                <button class="btn btn-ghost" id="anon-restore">Palauta</button>
+                <pre id="anon-restore-out" class="output small"></pre>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHAT -->
+        <article id="tool-chat" class="panel" role="tabpanel" hidden>
+          <header class="panel-head">
+            <h3>💬 AI-chat</h3>
+            <p>Käytä omaa OpenAI-, Azure OpenAI- tai OpenAI-yhteensopivaa rajapintaa. API-avain tallentuu vain selaimeesi eikä kulje Wintimen palvelimien kautta. Ilman avainta voit kokeilla demotilaa.</p>
+          </header>
+          <div class="chat-layout">
+            <aside class="chat-settings form">
+              <label>Palveluntarjoaja
+                <select id="chat-provider">
+                  <option value="demo">Demotila (ei avainta)</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="azure">Azure OpenAI</option>
+                  <option value="compatible">OpenAI-yhteensopiva</option>
+                </select>
+              </label>
+              <label data-for="azure compatible">Endpoint
+                <input id="chat-endpoint" placeholder="https://oma-resurssi.openai.azure.com">
+              </label>
+              <label data-for="openai compatible">Malli
+                <input id="chat-model" value="gpt-4o-mini">
+              </label>
+              <label data-for="azure">Deployment
+                <input id="chat-deployment" placeholder="esim. gpt-4o-mini">
+              </label>
+              <label data-for="azure">API-versio
+                <input id="chat-apiversion" value="2024-10-21">
+              </label>
+              <label data-for="openai azure compatible">API-avain
+                <input id="chat-key" type="password" autocomplete="off" placeholder="sk-…">
+              </label>
+              <label class="check" data-for="openai azure compatible"><input type="checkbox" id="chat-remember"> Muista avain tällä laitteella</label>
+              <label>Järjestelmäkehote
+                <textarea id="chat-system" rows="4">Olet Wintimen ystävällinen tekoälyavustaja. Vastaa suomeksi, selkeästi ja tiiviisti.</textarea>
+              </label>
+              <label>Luovuus (temperature): <output id="chat-temp-out">0.7</output>
+                <input type="range" id="chat-temp" min="0" max="2" step="0.1" value="0.7">
+              </label>
+              <button class="btn btn-ghost" id="chat-clear">Tyhjennä keskustelu</button>
+            </aside>
+            <section class="chat-main">
+              <div id="chat-log" class="chat-log" aria-live="polite">
+                <div class="msg assistant"><div class="bubble">Tervetuloa AI-asemalle! 👩‍🚀 Valitse palveluntarjoaja vasemmalta tai kokeile demotilaa kirjoittamalla viesti.</div></div>
+              </div>
+              <form id="chat-form" class="chat-form">
+                <textarea id="chat-input" rows="2" placeholder="Kirjoita viesti… (Enter lähettää, Shift+Enter rivinvaihto)" aria-label="Viesti"></textarea>
+                <button class="btn btn-primary" id="chat-send" type="submit">Lähetä 🚀</button>
+              </form>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="pikaopas" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Pikaopas</p>
+        <h2>Lentokäsikirja tekoälyn käyttäjälle</h2>
+        <p>Tiivis opas, jolla pääset turvallisesti kiertoradalle.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card do">
+          <h3>✅ Näin onnistut</h3>
+          <ul id="guide-do"></ul>
+        </div>
+        <div class="guide-card dont">
+          <h3>⛔ Vältä näitä</h3>
+          <ul id="guide-dont"></ul>
+        </div>
+      </div>
+      <h3 class="sub-title">Usein kysyttyä</h3>
+      <div id="faq" class="faq"></div>
+      <h3 class="sub-title">Sanasto</h3>
+      <div class="glossary-controls">
+        <input type="search" id="glossary-search" placeholder="Hae termiä…" aria-label="Hae sanastosta">
+      </div>
+      <dl id="glossary" class="glossary"></dl>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="yhteys" class="section contact">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow">Ota yhteyttä</p>
+          <h2>Valmis laukaisuun?</h2>
+          <p>Autamme tekoälyn käyttöönotossa, koulutuksessa ja turvallisissa ratkaisuissa – Copilotista omiin AI-sovelluksiin.</p>
+        </div>
+        <form id="contact-form" class="form contact-form">
+          <div class="row">
+            <label>Nimi <input name="name" required></label>
+            <label>Sähköposti <input name="email" type="email" required></label>
+          </div>
+          <label>Mitä haluaisit tehdä tekoälyllä?
+            <textarea name="message" rows="3" required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Lähetä viesti</button>
+          <p id="contact-status" class="muted" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Wintime · AI-asema. Työkalut ovat suuntaa antavia – tarkista tekoälyn tuottama sisältö aina itse.</p>
+    <a href="#top">Takaisin ylös ↑</a>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/starfield.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/tools.js"></script>
+  <script src="assets/js/chat.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
